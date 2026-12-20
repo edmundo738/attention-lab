@@ -16,7 +16,7 @@ LAST_CSV = RESULTS / "model_comparison.csv"
 
 class Handler(BaseHTTPRequestHandler):
     def _send(self, status, body, content_type="application/json; charset=utf-8", extra_headers=None):
-        data = body if isinstance(body, bytes) else body.encode("utf-8")
+        data = body if isinstance(body, bytes) else (body.encode("utf-8") if isinstance(body, str) else json.dumps(body, ensure_ascii=False).encode("utf-8"))
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
